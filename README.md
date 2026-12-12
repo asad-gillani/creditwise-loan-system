@@ -27,3 +27,8 @@ creditwise-loan-system/
 ├── pyproject.toml
 ├── .gitignore
 └── README.md
+
+## Limitations & Future Improvements
+- **Threshold Tuning:** Default classification thresholds can be adjusted based on business cost (false positives vs. false negatives in loan defaults).
+- **Model Benchmarking:** Comparing multiple tabular estimators and calibrating probabilities can further strengthen underwriting reliability.
+- **Monitoring:** In production lending, feature drift and score distribution shifts should be tracked continuously.
