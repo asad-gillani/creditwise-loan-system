@@ -12,7 +12,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Dark fintech theme with 100%-zoom desktop balance + mobile responsiveness
 st.markdown(
     """
     <style>
@@ -22,8 +21,8 @@ st.markdown(
     }
 
     @keyframes subtlePulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.18); }
-        50% { box-shadow: 0 0 18px 2px rgba(56, 189, 248, 0.12); }
+        0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.16); }
+        50% { box-shadow: 0 0 18px 2px rgba(56, 189, 248, 0.10); }
     }
 
     @keyframes floatSlow {
@@ -96,10 +95,6 @@ st.markdown(
         padding-left: 1.5rem !important;
         padding-right: 1.5rem !important;
         max-width: 100% !important;
-    }
-
-    div[data-testid="stVerticalBlock"] {
-        gap: 0.45rem;
     }
 
     section[data-testid="stSidebar"] {
@@ -211,7 +206,7 @@ st.markdown(
         border: 1px solid rgba(148, 163, 184, 0.18);
         border-radius: 14px;
         padding: 0.85rem 1.2rem;
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.75rem;
         animation: fadeSlideUp 0.4s ease-out both, subtlePulse 4.5s ease-in-out infinite;
     }
 
@@ -262,15 +257,15 @@ st.markdown(
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #38bdf8;
-        margin-top: 0.2rem;
-        margin-bottom: 0.15rem;
+        margin-top: 0.25rem;
+        margin-bottom: 0.35rem;
     }
 
     div[data-testid="stForm"] {
         background: rgba(15, 23, 42, 0.76);
         border: 1px solid rgba(148, 163, 184, 0.16);
         border-radius: 14px;
-        padding: 0.75rem 1rem !important;
+        padding: 0.8rem 1rem !important;
         animation: fadeSlideUp 0.45s ease-out both;
     }
 
@@ -316,54 +311,47 @@ st.markdown(
         color: #ffffff !important;
     }
 
-    .result-panel {
-        background: rgba(15, 23, 42, 0.76);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 14px;
-        padding: 0.85rem 1rem;
-        animation: fadeSlideUp 0.45s ease-out both;
-    }
-
     .result-placeholder {
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(15, 23, 42, 0.65);
         border: 1px dashed rgba(56, 189, 248, 0.28);
         border-radius: 14px;
         padding: 1.2rem 1rem;
-        text-align: center;
         color: #94a3b8;
         font-size: 0.86rem;
     }
 
     .decision-approved {
-        background: linear-gradient(135deg, rgba(6, 78, 59, 0.75), rgba(15, 23, 42, 0.94));
+        background: linear-gradient(135deg, rgba(6, 78, 59, 0.78), rgba(15, 23, 42, 0.95));
         border: 1px solid rgba(52, 211, 153, 0.45);
         border-left: 5px solid #10b981;
         border-radius: 12px;
-        padding: 0.8rem 1rem;
+        padding: 0.85rem 1rem;
         color: #ecfdf5;
+        margin-bottom: 0.65rem;
     }
 
     .decision-rejected {
-        background: linear-gradient(135deg, rgba(127, 29, 29, 0.72), rgba(15, 23, 42, 0.94));
+        background: linear-gradient(135deg, rgba(127, 29, 29, 0.75), rgba(15, 23, 42, 0.95));
         border: 1px solid rgba(248, 113, 113, 0.45);
         border-left: 5px solid #ef4444;
         border-radius: 12px;
-        padding: 0.8rem 1rem;
+        padding: 0.85rem 1rem;
         color: #fef2f2;
+        margin-bottom: 0.65rem;
     }
 
     .decision-header {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        font-size: 1.05rem;
+        font-size: 1.08rem;
         font-weight: 700;
         color: #ffffff;
     }
 
     .decision-sub {
-        margin-top: 0.25rem;
-        font-size: 0.86rem;
+        margin-top: 0.28rem;
+        font-size: 0.88rem;
         color: #e2e8f0;
     }
 
@@ -372,9 +360,9 @@ st.markdown(
         border: 1px solid rgba(56, 189, 248, 0.28);
         border-top: 3px solid #38bdf8;
         border-radius: 11px;
-        padding: 0.7rem 0.85rem;
+        padding: 0.75rem 0.9rem;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-        height: 100%;
+        margin-top: 0.55rem;
     }
 
     .kpi-label {
@@ -383,23 +371,22 @@ st.markdown(
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: #94a3b8;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.22rem;
     }
 
     .kpi-value {
-        font-size: 1.28rem;
+        font-size: 1.3rem;
         font-weight: 800;
         color: #f8fafc;
         line-height: 1.15;
     }
 
     .kpi-hint {
-        margin-top: 0.2rem;
+        margin-top: 0.22rem;
         font-size: 0.72rem;
         color: #38bdf8;
     }
 
-    /* Mobile responsiveness adjustments */
     @media (max-width: 768px) {
         .block-container {
             padding-top: 0.6rem !important;
@@ -459,9 +446,8 @@ st.markdown(
             font-size: 0.95rem;
         }
 
-        .result-panel,
         .result-placeholder {
-            padding: 0.8rem;
+            padding: 0.85rem;
             border-radius: 12px;
         }
 
@@ -665,6 +651,7 @@ with main_left:
             submitted = st.form_submit_button("Evaluate Loan Application")
 
 with main_right:
+    st.markdown('<div class="section-tag">04 · Assessment Result</div>', unsafe_allow_html=True)
     if submitted:
         input_df = pd.DataFrame(
             [
@@ -696,9 +683,6 @@ with main_right:
         approval_prob = max(0.0, min(100.0, raw_prob))
         combined_income = float(applicant_income) + float(coapplicant_income)
         loan_to_income = (float(loan_amount) / combined_income) if combined_income > 0 else 0.0
-
-        st.markdown('<div class="result-panel">', unsafe_allow_html=True)
-        st.markdown('<div class="section-tag">04 · Assessment Result</div>', unsafe_allow_html=True)
 
         if prediction == 1:
             st.markdown(
@@ -737,9 +721,7 @@ with main_right:
                 unsafe_allow_html=True,
             )
 
-        st.markdown("<div style='height: 0.35rem;'></div>", unsafe_allow_html=True)
         st.progress(round(approval_prob))
-        st.markdown("<div style='height: 0.45rem;'></div>", unsafe_allow_html=True)
 
         m1, m2 = st.columns(2)
         with m1:
@@ -764,15 +746,11 @@ with main_right:
                 """,
                 unsafe_allow_html=True,
             )
-        st.markdown("</div>", unsafe_allow_html=True)
     else:
         st.markdown(
             """
             <div class="result-placeholder">
-                <div class="section-tag">04 · Assessment Result</div>
-                <p style="margin: 0.5rem 0 0 0;">
-                    Applicant details bhar kar <strong>Evaluate Loan Application</strong> par click karein—decision, approval probability, aur financial ratios yahin dikhenge.
-                </p>
+                Fill in the applicant details and click <strong>Evaluate Loan Application</strong> to view eligibility, approval probability, and financial ratios.
             </div>
             """,
             unsafe_allow_html=True,
