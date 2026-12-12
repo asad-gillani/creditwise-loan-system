@@ -2,6 +2,8 @@
 
 An end-to-end Machine Learning web application built with **Scikit-Learn Pipelines** and **Streamlit** to evaluate loan approval eligibility and credit risk.
 
+**Live Demo:** [Launch CreditWise on Streamlit Cloud](https://creditwise-loan-system-7glqnhtw97pzvhcndpfxw6.streamlit.app/)
+
 ## Overview
 Financial institutions need consistent, data-driven underwriting to assess applicants fairly and reduce default risk. **CreditWise Loan System** uses a leakage-free preprocessing and classification pipeline (`src/train.py`) and serves real-time predictions through an interactive web UI (`app.py`).
 
