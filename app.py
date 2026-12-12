@@ -12,6 +12,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# Dark fintech theme with transparent header, 100%-zoom balance, and mobile responsiveness
 st.markdown(
     """
     <style>
@@ -46,6 +47,11 @@ st.markdown(
             opacity: 1;
             box-shadow: 0 0 24px 5px rgba(16, 185, 129, 0.25);
         }
+    }
+
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+        backdrop-filter: none !important;
     }
 
     .boot-screen {
@@ -90,7 +96,7 @@ st.markdown(
     }
 
     .block-container {
-        padding-top: 0.85rem !important;
+        padding-top: 1.8rem !important;
         padding-bottom: 1rem !important;
         padding-left: 1.5rem !important;
         padding-right: 1.5rem !important;
@@ -389,7 +395,7 @@ st.markdown(
 
     @media (max-width: 768px) {
         .block-container {
-            padding-top: 0.6rem !important;
+            padding-top: 1.5rem !important;
             padding-bottom: 1.2rem !important;
             padding-left: 0.85rem !important;
             padding-right: 0.85rem !important;
@@ -587,68 +593,67 @@ if pipeline is None:
 
 main_left, main_right = st.columns([1.35, 0.95], gap="medium")
 
-with main_left:
-    with st.form("creditwise_application_form"):
-        st.markdown('<div class="section-tag">01 · Applicant & Household</div>', unsafe_allow_html=True)
-        col1, col2, col3, col4 = st.columns(4)
-        with col1:
-            gender = st.selectbox("Gender", ["Male", "Female"])
-            age = st.number_input("Age", min_value=18, max_value=80, value=30)
-        with col2:
-            marital_status = st.selectbox("Marital Status", ["Married", "Single"])
-            dependents = st.selectbox("Dependents", [0.0, 1.0, 2.0, 3.0, 4.0])
-        with col3:
-            education_level = st.selectbox("Education Level", ["Graduate", "Not Graduate"])
-            employment_status = st.selectbox(
-                "Employment Status", ["Salaried", "Self-employed", "Unemployed"]
-            )
-        with col4:
-            employer_category = st.selectbox(
-                "Employer Category",
-                ["Private", "Government", "MNC", "Business", "Unemployed"],
-            )
-            property_area = st.selectbox("Property Area", ["Urban", "Semiurban", "Rural"])
+with main_left, st.form("creditwise_application_form"):
+    st.markdown('<div class="section-tag">01 · Applicant & Household</div>', unsafe_allow_html=True)
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        gender = st.selectbox("Gender", ["Male", "Female"])
+        age = st.number_input("Age", min_value=18, max_value=80, value=30)
+    with col2:
+        marital_status = st.selectbox("Marital Status", ["Married", "Single"])
+        dependents = st.selectbox("Dependents", [0.0, 1.0, 2.0, 3.0, 4.0])
+    with col3:
+        education_level = st.selectbox("Education Level", ["Graduate", "Not Graduate"])
+        employment_status = st.selectbox(
+            "Employment Status", ["Salaried", "Self-employed", "Unemployed"]
+        )
+    with col4:
+        employer_category = st.selectbox(
+            "Employer Category",
+            ["Private", "Government", "MNC", "Business", "Unemployed"],
+        )
+        property_area = st.selectbox("Property Area", ["Urban", "Semiurban", "Rural"])
 
-        st.markdown('<div class="section-tag">02 · Financial & Credit</div>', unsafe_allow_html=True)
-        col5, col6, col7, col8 = st.columns(4)
-        with col5:
-            applicant_income = st.number_input(
-                "Applicant Income", min_value=0.0, value=8000.0, step=500.0
-            )
-            coapplicant_income = st.number_input(
-                "Coapplicant Income", min_value=0.0, value=1500.0, step=500.0
-            )
-        with col6:
-            credit_score = st.slider("Credit Score", min_value=300, max_value=850, value=680)
-            dti_ratio = st.slider(
-                "DTI Ratio", min_value=0.0, max_value=1.0, value=0.30, step=0.01
-            )
-        with col7:
-            savings = st.number_input("Savings", min_value=0.0, value=10000.0, step=500.0)
-            collateral_value = st.number_input(
-                "Collateral Value", min_value=0.0, value=20000.0, step=1000.0
-            )
-        with col8:
-            existing_loans = st.number_input(
-                "Existing Loans", min_value=0, max_value=10, value=1
-            )
-            loan_purpose = st.selectbox(
-                "Loan Purpose", ["Home", "Car", "Business", "Personal", "Education"]
-            )
+    st.markdown('<div class="section-tag">02 · Financial & Credit</div>', unsafe_allow_html=True)
+    col5, col6, col7, col8 = st.columns(4)
+    with col5:
+        applicant_income = st.number_input(
+            "Applicant Income", min_value=0.0, value=8000.0, step=500.0
+        )
+        coapplicant_income = st.number_input(
+            "Coapplicant Income", min_value=0.0, value=1500.0, step=500.0
+        )
+    with col6:
+        credit_score = st.slider("Credit Score", min_value=300, max_value=850, value=680)
+        dti_ratio = st.slider(
+            "DTI Ratio", min_value=0.0, max_value=1.0, value=0.30, step=0.01
+        )
+    with col7:
+        savings = st.number_input("Savings", min_value=0.0, value=10000.0, step=500.0)
+        collateral_value = st.number_input(
+            "Collateral Value", min_value=0.0, value=20000.0, step=1000.0
+        )
+    with col8:
+        existing_loans = st.number_input(
+            "Existing Loans", min_value=0, max_value=10, value=1
+        )
+        loan_purpose = st.selectbox(
+            "Loan Purpose", ["Home", "Car", "Business", "Personal", "Education"]
+        )
 
-        st.markdown('<div class="section-tag">03 · Requested Loan Terms</div>', unsafe_allow_html=True)
-        col9, col10, col11 = st.columns([1, 1, 1.25])
-        with col9:
-            loan_amount = st.number_input(
-                "Loan Amount", min_value=500.0, value=15000.0, step=500.0
-            )
-        with col10:
-            loan_term = st.selectbox(
-                "Loan Term (Mos)", [12.0, 24.0, 36.0, 48.0, 60.0, 72.0, 84.0], index=4
-            )
-        with col11:
-            st.markdown('<div class="submit-spacer"></div>', unsafe_allow_html=True)
-            submitted = st.form_submit_button("Evaluate Loan Application")
+    st.markdown('<div class="section-tag">03 · Requested Loan Terms</div>', unsafe_allow_html=True)
+    col9, col10, col11 = st.columns([1, 1, 1.25])
+    with col9:
+        loan_amount = st.number_input(
+            "Loan Amount", min_value=500.0, value=15000.0, step=500.0
+        )
+    with col10:
+        loan_term = st.selectbox(
+            "Loan Term (Mos)", [12.0, 24.0, 36.0, 48.0, 60.0, 72.0, 84.0], index=4
+        )
+    with col11:
+        st.markdown('<div class="submit-spacer"></div>', unsafe_allow_html=True)
+        submitted = st.form_submit_button("Evaluate Loan Application")
 
 with main_right:
     st.markdown('<div class="section-tag">04 · Assessment Result</div>', unsafe_allow_html=True)
