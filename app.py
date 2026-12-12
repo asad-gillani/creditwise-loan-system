@@ -12,7 +12,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Dark fintech theme with transparent header, 100%-zoom balance, and mobile responsiveness
+# Dark fintech theme with transparent header, 100%-zoom zero-scroll fit, and mobile responsiveness
 st.markdown(
     """
     <style>
@@ -96,8 +96,8 @@ st.markdown(
     }
 
     .block-container {
-        padding-top: 1.8rem !important;
-        padding-bottom: 1rem !important;
+        padding-top: 1.55rem !important;
+        padding-bottom: 0.5rem !important;
         padding-left: 1.5rem !important;
         padding-right: 1.5rem !important;
         max-width: 100% !important;
@@ -211,15 +211,15 @@ st.markdown(
         background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(17, 24, 39, 0.85));
         border: 1px solid rgba(148, 163, 184, 0.18);
         border-radius: 14px;
-        padding: 0.85rem 1.2rem;
-        margin-bottom: 0.75rem;
+        padding: 0.62rem 1rem;
+        margin-bottom: 0.5rem;
         animation: fadeSlideUp 0.4s ease-out both, subtlePulse 4.5s ease-in-out infinite;
     }
 
     .hero-top {
         display: flex;
         align-items: center;
-        gap: 0.85rem;
+        gap: 0.8rem;
     }
 
     .hero-svg {
@@ -229,21 +229,21 @@ st.markdown(
 
     .hero-badge {
         display: inline-block;
-        font-size: 0.65rem;
+        font-size: 0.64rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #38bdf8;
         background: rgba(56, 189, 248, 0.12);
         border: 1px solid rgba(56, 189, 248, 0.28);
-        padding: 0.14rem 0.55rem;
+        padding: 0.12rem 0.5rem;
         border-radius: 999px;
-        margin-bottom: 0.22rem;
+        margin-bottom: 0.18rem;
     }
 
     .hero-title {
         margin: 0;
-        font-size: 1.42rem;
+        font-size: 1.28rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         color: #f8fafc;
@@ -251,27 +251,27 @@ st.markdown(
     }
 
     .hero-subtitle {
-        margin: 0.18rem 0 0 0;
-        font-size: 0.84rem;
+        margin: 0.15rem 0 0 0;
+        font-size: 0.8rem;
         color: #94a3b8;
-        line-height: 1.3;
+        line-height: 1.25;
     }
 
     .section-tag {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #38bdf8;
-        margin-top: 0.25rem;
-        margin-bottom: 0.35rem;
+        margin-top: 0.1rem;
+        margin-bottom: 0.2rem;
     }
 
     div[data-testid="stForm"] {
         background: rgba(15, 23, 42, 0.76);
         border: 1px solid rgba(148, 163, 184, 0.16);
         border-radius: 14px;
-        padding: 0.8rem 1rem !important;
+        padding: 0.58rem 0.85rem !important;
         animation: fadeSlideUp 0.45s ease-out both;
     }
 
@@ -279,20 +279,20 @@ st.markdown(
     .stSelectbox label p,
     .stNumberInput label p,
     .stSlider label p {
-        font-size: 0.76rem !important;
-        margin-bottom: 0.1rem !important;
+        font-size: 0.74rem !important;
+        margin-bottom: 0.08rem !important;
     }
 
     div[data-testid="stForm"] div[data-baseweb="select"] > div,
     div[data-testid="stForm"] div[data-baseweb="input"] > div {
-        min-height: 2.15rem !important;
-        padding-top: 0.05rem !important;
-        padding-bottom: 0.05rem !important;
-        font-size: 0.84rem !important;
+        min-height: 1.9rem !important;
+        padding-top: 0.04rem !important;
+        padding-bottom: 0.04rem !important;
+        font-size: 0.82rem !important;
     }
 
     .submit-spacer {
-        height: 1.35rem;
+        height: 1.2rem;
     }
 
     .stButton > button,
@@ -301,10 +301,10 @@ st.markdown(
         background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #10b981 100%);
         color: #ffffff !important;
         font-weight: 700;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         border-radius: 9px;
-        padding: 0.5rem 1rem !important;
-        min-height: 2.5rem !important;
+        padding: 0.45rem 1rem !important;
+        min-height: 2.25rem !important;
         border: none;
         transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
@@ -321,9 +321,9 @@ st.markdown(
         background: rgba(15, 23, 42, 0.65);
         border: 1px dashed rgba(56, 189, 248, 0.28);
         border-radius: 14px;
-        padding: 1.2rem 1rem;
+        padding: 1.1rem 1rem;
         color: #94a3b8;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
     }
 
     .decision-approved {
@@ -331,9 +331,9 @@ st.markdown(
         border: 1px solid rgba(52, 211, 153, 0.45);
         border-left: 5px solid #10b981;
         border-radius: 12px;
-        padding: 0.85rem 1rem;
+        padding: 0.75rem 0.95rem;
         color: #ecfdf5;
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.55rem;
     }
 
     .decision-rejected {
@@ -341,23 +341,23 @@ st.markdown(
         border: 1px solid rgba(248, 113, 113, 0.45);
         border-left: 5px solid #ef4444;
         border-radius: 12px;
-        padding: 0.85rem 1rem;
+        padding: 0.75rem 0.95rem;
         color: #fef2f2;
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.55rem;
     }
 
     .decision-header {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        font-size: 1.08rem;
+        font-size: 1.05rem;
         font-weight: 700;
         color: #ffffff;
     }
 
     .decision-sub {
-        margin-top: 0.28rem;
-        font-size: 0.88rem;
+        margin-top: 0.24rem;
+        font-size: 0.86rem;
         color: #e2e8f0;
     }
 
@@ -366,30 +366,30 @@ st.markdown(
         border: 1px solid rgba(56, 189, 248, 0.28);
         border-top: 3px solid #38bdf8;
         border-radius: 11px;
-        padding: 0.75rem 0.9rem;
+        padding: 0.7rem 0.85rem;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-        margin-top: 0.55rem;
+        margin-top: 0.5rem;
     }
 
     .kpi-label {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 600;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: #94a3b8;
-        margin-bottom: 0.22rem;
+        margin-bottom: 0.2rem;
     }
 
     .kpi-value {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
         font-weight: 800;
         color: #f8fafc;
         line-height: 1.15;
     }
 
     .kpi-hint {
-        margin-top: 0.22rem;
-        font-size: 0.72rem;
+        margin-top: 0.2rem;
+        font-size: 0.7rem;
         color: #38bdf8;
     }
 
@@ -561,7 +561,7 @@ st.markdown(
     """
     <div class="hero-banner">
         <div class="hero-top">
-            <svg class="hero-svg" width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CreditWise Emblem">
+            <svg class="hero-svg" width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CreditWise Emblem">
                 <defs>
                     <linearGradient id="cwGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#38bdf8"/>
