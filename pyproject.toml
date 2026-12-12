@@ -1,0 +1,17 @@
+[project]
+name = "creditwise-loan-system"
+version = "0.1.0"
+description = "End-to-end loan approval prediction system using Scikit-Learn and Streamlit"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "streamlit",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+]
