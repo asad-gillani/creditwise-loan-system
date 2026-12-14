@@ -1,14 +1,12 @@
-# Virtual environment and cache
-.venv/
-venv/
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Jupyter and OS clutter
+.venv/
+.ruff_cache/
+.pytest_cache/
 .ipynb_checkpoints/
-.DS_Store
-Thumbs.db
 
-# Keep raw dataset local so it is not pushed accidentally
-data/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

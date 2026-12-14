@@ -1,17 +1,36 @@
 [project]
 name = "creditwise-loan-system"
-version = "0.1.0"
-description = "End-to-end loan approval prediction system using Scikit-Learn and Streamlit"
-requires-python = ">=3.10"
+version = "1.0.0"
+description = "End-to-end loan approval prediction system using scikit-learn and Streamlit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Syed Asad Gillani" }]
 dependencies = [
-    "numpy",
-    "pandas",
-    "scikit-learn",
-    "joblib",
-    "streamlit",
+    "joblib>=1.4",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "streamlit>=1.50",
 ]
 
 [dependency-groups]
-dev = [
-    "ruff",
-]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# app.py embeds the long CSS and inline SVG markup as string literals.
+"app.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
